@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 妆容迁移 · 作品展示</title>
+<meta name="description" content="用 OpenCV 与人脸关键点实现妆容迁移：把博主 A 的四种妆容，迁移到博主 B 的同一张脸上。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="head">
+    <p class="kicker">AI MAKEUP TRANSFER</p>
+    <h1>把 A 的妆容，<br><em>画到 B 的脸上</em></h1>
+    <p class="lede">
+      用 OpenCV 与人脸关键点定位出唇部、眼睑和颧骨，再把参考妆容的颜色迁移过去，
+      五官与轮廓保持原样。下面四种风格，点击即可查看 B 对应的换妆结果。
+    </p>
+  </header>
+
+  <main class="stage">
+    <figure class="frame-wrap">
+      <div class="frame">
+        <img id="mainImage" class="frame__img" src="assets/b-original.jpg" alt="博主 B 的照片">
+        <img id="ghostImage" class="frame__img frame__img--ghost" alt="" aria-hidden="true">
+        <span class="frame__badge" id="mainBadge">B · 原图</span>
+      </div>
+      <figcaption class="caption">
+        <div class="caption__text">
+          <h2 id="styleName">原始照片</h2>
+          <p id="styleNote">未上妆，作为对照基准</p>
+        </div>
+        <span class="caption__index" id="styleIndex">01 / 05</span>
+      </figcaption>
+    </figure>
+  </main>
+
+  <section class="rail-wrap" aria-label="妆容风格选择">
+    <div class="rail" id="rail" role="tablist">
+
+      <button class="tile is-active" type="button" role="tab" aria-selected="true"
+              data-full="assets/b-original.jpg"
+              data-name="原始照片"
+              data-note="未上妆，作为对照基准"
+              data-badge="B · 原图">
+        <span class="tile__pic"><img src="assets/thumbs/b-original.jpg" alt="博主 B 原图" loading="lazy"></span>
+        <span class="tile__meta">
+          <span class="tile__name">原图</span>
+          <span class="tile__tag">B 素颜</span>
+        </span>
+      </button>
+
+      <button class="tile" type="button" role="tab" aria-selected="false"
+              data-full="assets/b-01.jpg"
+              data-name="蜜桃裸妆"
+              data-note="蜜桃色唇 + 极淡眼影，日常最稳的一版"
+              data-badge="B · 换妆 01">
+        <span class="tile__pic"><img src="assets/thumbs/a-01.jpg" alt="博主 A 的蜜桃裸妆" loading="lazy"></span>
+        <span class="tile__meta">
+          <span class="tile__name">蜜桃裸妆</span>
+          <span class="tile__tag">A 01</span>
+        </span>
+      </button>
+
+      <button class="tile" type="button" role="tab" aria-selected="false"
+              data-full="assets/b-02.jpg"
+              data-name="暖棕奶咖"
+              data-note="奶咖色唇 + 棕色眼影，偏秋冬的暖调"
+              data-badge="B · 换妆 02">
+        <span class="tile__pic"><img src="assets/thumbs/a-02.jpg" alt="博主 A 的暖棕奶咖妆" loading="lazy"></span>
+        <span class="tile__meta">
+          <span class="tile__name">暖棕奶咖</span>
+          <span class="tile__tag">A 02</span>
+        </span>
+      </button>
+
+      <button class="tile" type="button" role="tab" aria-selected="false"
+              data-full="assets/b-03.jpg"
+              data-name="花漾粉调"
+              data-note="粉色腮红 + 玫瑰唇，腮红位置偏高"
+              data-badge="B · 换妆 03">
+        <span class="tile__pic"><img src="assets/thumbs/a-03.jpg" alt="博主 A 的花漾粉调妆" loading="lazy"></span>
+        <span class="tile__meta">
+          <span class="tile__name">花漾粉调</span>
+          <span class="tile__tag">A 03</span>
+        </span>
+      </button>
+
+      <button class="tile" type="button" role="tab" aria-selected="false"
+              data-full="assets/b-04.jpg"
+              data-name="冷调莓紫"
+              data-note="莓紫唇 + 冷粉眼影，氛围感最强"
+              data-badge="B · 换妆 04">
+        <span class="tile__pic"><img src="assets/thumbs/a-04.jpg" alt="博主 A 的冷调莓紫妆" loading="lazy"></span>
+        <span class="tile__meta">
+          <span class="tile__name">冷调莓紫</span>
+          <span class="tile__tag">A 04</span>
+        </span>
+      </button>
+
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p class="foot__line">实现方式：MediaPipe FaceMesh 取 478 个关键点 → 生成唇部／眼睑／颧骨蒙版 → LAB 空间只迁移色相与饱和度，保留明度与皮肤纹理。</p>
+    <p class="foot__line foot__line--muted">页面仅用于课程作业展示，人物照片来源于公开社交平台，请勿二次传播。</p>
+  </footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
